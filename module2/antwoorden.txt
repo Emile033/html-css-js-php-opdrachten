@@ -1,0 +1,9 @@
+1. let  De naam van de gebruiker kan veranderen.
+
+2. const  De waarde van PI blijft altijd hetzelfde.
+
+3. let  De teller wordt steeds 1 hoger.
+
+4. const  Het huidige jaar verandert niet tijdens het programma.
+
+5. let  De score verandert tijdens het spelen.
