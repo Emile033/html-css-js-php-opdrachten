@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opdracht 13 - For-Loop Patronen</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 20px auto; 
+            padding: 20px; 
+        }
+        .controls { margin-bottom: 20px; 
+        }
+        input { padding: 5px; 
+            width: 60px; 
+        }
+        button { 
+            padding: 8px 15px; 
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+        }
+        pre { 
+            background-color: #f5f5f5; 
+            padding: 15px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Opdracht 13: For-Loop Patronen</h1>
+    
+    <div class="controls">
+        <label for="rijenInput">Aantal rijen:</label>
+        <input type="number" id="rijenInput" min="1" max="20" value="5">
+        <button onclick="maakPatronen()">Maak Patronen</button>
+    </div>
+    
+    <pre id="uitvoer"></pre>
+
+    <script>
+        // Functie om alle patronen te maken
+        function maakPatronen() {
+            let rijen = parseInt(document.getElementById('rijenInput').value);
+            
+            // Validatie
+            if (rijen < 1 || rijen > 20 || isNaN(rijen)) {
+                document.getElementById('uitvoer').textContent = "⚠️ Voer een geldig aantal rijen in (1-20)";
+                return;
+            }
+            
+            let uitvoer = "";
+            
+            // 🔴 MUST HAVE - Patroon 1: Oplopende getallen
+            uitvoer += "=== PATROON 1: OPLOPENDE GETALLEN ===\n\n";
+            uitvoer += patroon1(rijen) + "\n\n";
+            
+            // 🔴 MUST HAVE - Patroon 2: Ster-piramide
+            uitvoer += "=== PATROON 2: STER-PIRAMIDE ===\n\n";
+            uitvoer += patroon2(rijen) + "\n\n";
+            
+            // 🟠 SHOULD HAVE - Patroon 3: Diamant
+            uitvoer += "=== PATROON 3: DIAMANT ===\n\n";
+            uitvoer += patroon3(rijen) + "\n";
+            
+            // Toon resultaat
+            document.getElementById('uitvoer').textContent = uitvoer;
+        }
+        
+        // Patroon 1: Oplopende getallen
+        function patroon1(rijen) {
+            let resultaat = "";
+            for (let i = 0; i < rijen; i++) {
+                for (let j = 0; j <= i; j++) {
+                    resultaat += j + " ";
+                }
+                resultaat += "\n";
+            }
+            return resultaat;
+        }
+        
+        // Patroon 2: Ster-piramide
+        function patroon2(rijen) {
+            let resultaat = "";
+            for (let i = 1; i <= rijen; i++) {
+                for (let j = 1; j <= i; j++) {
+                    resultaat += "* ";
+                }
+                resultaat += "\n";
+            }
+            return resultaat;
+        }
+        
+        // Patroon 3: Diamant (met spaties én sterren)
+        function patroon3(rijen) {
+            let resultaat = "";
+            
+            // Bovenste helft (inclusief midden)
+            for (let i = 1; i <= rijen; i++) {
+                // Spaties
+                for (let j = 1; j <= rijen - i; j++) {
+                    resultaat += " ";
+                }
+                // Sterren
+                for (let k = 1; k <= 2 * i - 1; k++) {
+                    resultaat += "*";
+                }
+                resultaat += "\n";
+            }
+            
+            // Onderste helft
+            for (let i = rijen - 1; i >= 1; i--) {
+                // Spaties
+                for (let j = 1; j <= rijen - i; j++) {
+                    resultaat += " ";
+                }
+                // Sterren
+                for (let k = 1; k <= 2 * i - 1; k++) {
+                    resultaat += "*";
+                }
+                resultaat += "\n";
+            }
+            
+            return resultaat;
+        }
+        
+        // Maak patronen bij laden van de pagina
+        maakPatronen();
+    </script>
+</body>
+</html> 
