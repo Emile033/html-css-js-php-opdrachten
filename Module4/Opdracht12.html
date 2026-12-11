@@ -1,0 +1,26 @@
+<p id="uitkomst"></p>
+ 
+<script>
+    let leeftijd = Number(prompt("Hoe oud ben je?"));
+    let categorie;
+ 
+    if (leeftijd <= 12) {
+        categorie = "Kind 👶";
+        korting = "50%";
+    } else if (leeftijd <= 18) {
+        categorie = "Tiener 🧒";
+        korting = "25%";
+    } else if (leeftijd <= 25) {
+        categorie = "Jongvolwassene 🧑";    
+    } else if (leeftijd <= 65) {
+        categorie = "Volwassene 👨‍🦳";
+    } else {
+        categorie = "Senior 👴";
+        korting = "30%";
+
+    }
+    // Maak de else-if structuur af
+    
+ 
+    document.getElementById("uitkomst").innerHTML = "Jij bent een: " + categorie + " en je krijgt " + korting + " korting.";
+</script>
